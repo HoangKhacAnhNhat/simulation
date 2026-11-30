@@ -46,3 +46,27 @@ SHA256 của file yêu cầu, chép nguyên từng byte từ `main` của landsl
 - `PLAN_A2.md`: `c9ccde99db10fd69b0a61f69f9ef148e2350259e38116e96fc0b150682fe4bf9`
 
 Lúc commit này `upstream/main` ở `d6a6775`, và `git diff d6a6775 upstream/main --stat -- validation/` rỗng.
+
+Những chỗ khác yêu cầu, và chỗ cần ghi rõ:
+
+## A2-D1. Cần thêm pyarrow
+
+- A2.2 ghi thư viện cần là numpy, pandas, scipy, scikit-learn, torch. `run_pwp4_L.py` còn gọi `to_parquet`, nên cần pyarrow; không có pyarrow thì script dừng với `ImportError`.
+- **Đã làm:** cài thêm pyarrow 25.0.1 trong venv chạy lại. Không sửa script. `requirements.txt` chỉ thêm dòng `torch`, đúng A2.4; README ghi lệnh cài có `pyarrow`.
+
+## A2-D2. Nguồn chép
+
+- Thư mục làm việc của landslide_ai đang ở nhánh khác. A2 lấy từ blob trên `main` (`c834ba6`); 7 file lấy bằng `git archive db5141b` (với `core.autocrlf=false`), SHA256 và từng byte trùng với blob.
+
+## A2-D3. torch bản CPU
+
+- Lần chạy gốc dùng torch 2.11.0+cu126 trên CPU. Lần chạy lại dùng 2.11.0 bản CPU. Kết quả trùng hoàn toàn ở venv C (`RERUN.md`).
+
+## A2-D4. Phiên bản thư viện khác `requirements.txt`
+
+- `requirements.txt` ghim phiên bản của M6/M5-E, khác `pwp4_L_environment.json`. Gate H2 chạy theo `pwp4_L_environment.json`; thêm một lần chạy theo `requirements.txt`. Cả hai PASS.
+
+## A2-D5. So theo cảm biến và thư mục tạm
+
+- Gate JSON không có RMSE theo cảm biến, nên `rerun.py` so phần này từ `pwp4_L_per_sensor.csv`.
+- Thư mục tạm đặt ở ổ D, ngoài repo, qua biến `TMP`, vì ổ C gần đầy.

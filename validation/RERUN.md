@@ -117,3 +117,264 @@ Hai phép kiểm thêm, không nằm trong gate:
 - Trong `validation/reimpl/` không có lệnh import `src` hay landslide_ai.
 - Cả hai script chạy được trong venv B, mã thoát 0. `export_tables.py` ghi `box_1min.csv` (900 dòng, 28 cột) và `box_imu_10hz.csv` (144 000 dòng, 25 cột); tên cột khớp `channels_box.csv`, và mọi dòng có `provenance = SIMULATED_SENSOR`.
 - So với hai bảng m13_3 gốc: cùng cột, cùng thứ tự, cột chữ và cột nguyên trùng, cột số thực lệch tối đa 1,8e-15.
+
+## H2: chạy lại pwp4_L
+
+Ngày chạy: 2026-11-30, Windows 11, CPU. Dữ liệu: bốn file mà `run_pwp4_L.py` đọc trùng SHA256 với `pwp4_L_environment.json` (`input_sha256_equal`).
+
+```
+python validation/guangdong/pwp4_L_box_pretrain/rerun.py <thư mục dữ liệu>
+```
+
+| Venv | Phiên bản | Kết quả | Mã thoát |
+|---|---|---|---|
+| C (gate H2) | Python 3.12.7, numpy 2.4.4, pandas 3.0.2, scipy 1.17.1, scikit-learn 1.8.0, torch 2.11.0 (bản CPU), pyarrow 25.0.1; là các phiên bản ghi trong `pwp4_L_environment.json`, trừ pyarrow (không ghi ở đó) và bản dựng của torch | PASS, `L_FAIL` | 0 |
+| D (kiểm thêm, không nằm trong gate) | Python 3.12.7, `requirements.txt` (numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, scikit-learn 1.9.1, torch 2.11.0), pyarrow 25.0.1 | PASS, `L_FAIL` | 0 |
+
+Độ lệch tuyệt đối lớn nhất của RMSE (kPa) so với bản đã lưu; gộp là qua hai chiều, cảm biến là qua 10 dòng của `pwp4_L_per_sensor.csv`. Ngưỡng 1e-6 chỉ áp cho B0, B1 và M6@1min; bốn mô hình còn lại chỉ ghi độ lệch.
+
+| Mô hình | C, gộp | C, cảm biến | D, gộp | D, cảm biến |
+|---|---|---|---|---|
+| B0 | 0 | 0 | 0 | 1.1e-16 |
+| B1 | 0 | 0 | 1.1e-16 | 1.4e-16 |
+| M6@1min | 0 | 0 | 6.1e-09 | 1.1e-08 |
+| L-Z | 0 | 0 | 0 | 5.6e-17 |
+| L-F | 0 | 0 | 0 | 8.9e-16 |
+| NoSim-L | 0 | 0 | 1.1e-16 | 1.1e-16 |
+| B2 | 0 | 0 | 1.3e-03 | 2.9e-03 |
+
+Ở venv D chỉ B2 (GBR) lệch đáng kể; nhiều khả năng do phiên bản thư viện (chưa tách riêng nguyên nhân). Venv C trùng hoàn toàn; phiên bản thư viện trùng với lần chạy gốc, trừ bản dựng của torch (A2-D3).
+
+JSON của `rerun.py` ở venv C:
+
+```json
+{
+  "status": "PASS",
+  "keys_equal": true,
+  "conclusion": {
+    "stored": "L_FAIL",
+    "rerun": "L_FAIL",
+    "ok": true
+  },
+  "flags": {
+    "beats_min_B0_B1_M6": {
+      "stored": {
+        "A_fit_T1_predict_T2": false,
+        "B_fit_T2_predict_T1": false
+      },
+      "rerun": {
+        "A_fit_T1_predict_T2": false,
+        "B_fit_T2_predict_T1": false
+      },
+      "equal": true
+    },
+    "beats_NoSim_L": {
+      "stored": {
+        "A_fit_T1_predict_T2": false,
+        "B_fit_T2_predict_T1": false
+      },
+      "rerun": {
+        "A_fit_T1_predict_T2": false,
+        "B_fit_T2_predict_T1": false
+      },
+      "equal": true
+    }
+  },
+  "tolerance": 1e-06,
+  "within_tolerance": {
+    "B0": true,
+    "B1": true,
+    "M6@1min": true
+  },
+  "reported_only": [
+    "L-Z",
+    "L-F",
+    "NoSim-L",
+    "B2"
+  ],
+  "pooled_rmse_kPa": {
+    "A_fit_T1_predict_T2": {
+      "L-Z": {
+        "stored": 1.1441502113672006,
+        "rerun": 1.1441502113672006,
+        "abs_diff": 0.0
+      },
+      "L-F": {
+        "stored": 0.7205179510681083,
+        "rerun": 0.7205179510681083,
+        "abs_diff": 0.0
+      },
+      "NoSim-L": {
+        "stored": 0.536493049031641,
+        "rerun": 0.536493049031641,
+        "abs_diff": 0.0
+      },
+      "B2": {
+        "stored": 0.5982822834764923,
+        "rerun": 0.5982822834764923,
+        "abs_diff": 0.0
+      },
+      "B0": {
+        "stored": 0.6315996867051005,
+        "rerun": 0.6315996867051005,
+        "abs_diff": 0.0
+      },
+      "B1": {
+        "stored": 0.5432598643046957,
+        "rerun": 0.5432598643046957,
+        "abs_diff": 0.0
+      },
+      "M6@1min": {
+        "stored": 0.5405544748598746,
+        "rerun": 0.5405544748598746,
+        "abs_diff": 0.0
+      }
+    },
+    "B_fit_T2_predict_T1": {
+      "L-Z": {
+        "stored": 4.3981750137649085,
+        "rerun": 4.3981750137649085,
+        "abs_diff": 0.0
+      },
+      "L-F": {
+        "stored": 4.150259663213561,
+        "rerun": 4.150259663213561,
+        "abs_diff": 0.0
+      },
+      "NoSim-L": {
+        "stored": 0.5457509932325393,
+        "rerun": 0.5457509932325393,
+        "abs_diff": 0.0
+      },
+      "B2": {
+        "stored": 0.9177416999934989,
+        "rerun": 0.9177416999934989,
+        "abs_diff": 0.0
+      },
+      "B0": {
+        "stored": 0.3537888371638617,
+        "rerun": 0.3537888371638617,
+        "abs_diff": 0.0
+      },
+      "B1": {
+        "stored": 0.5650787128577665,
+        "rerun": 0.5650787128577665,
+        "abs_diff": 0.0
+      },
+      "M6@1min": {
+        "stored": 0.6364553887344402,
+        "rerun": 0.6364553887344402,
+        "abs_diff": 0.0
+      }
+    }
+  },
+  "per_sensor_abs_diff": {
+    "A_fit_T1_predict_T2 1#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "A_fit_T1_predict_T2 2#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "A_fit_T1_predict_T2 3#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "A_fit_T1_predict_T2 4#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "A_fit_T1_predict_T2 5#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "B_fit_T2_predict_T1 1#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "B_fit_T2_predict_T1 2#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "B_fit_T2_predict_T1 3#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "B_fit_T2_predict_T1 4#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    },
+    "B_fit_T2_predict_T1 5#": {
+      "L-Z": 0.0,
+      "L-F": 0.0,
+      "NoSim-L": 0.0,
+      "B2": 0.0,
+      "B0": 0.0,
+      "B1": 0.0,
+      "M6@1min": 0.0
+    }
+  },
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "torch": "2.11.0+cpu"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "cpu",
+  "box_code_sha256_lf": "338ac72a824834944f3191fa651533592dfe4a7fdf8b46fc72b4ebacedfa5dad",
+  "input_sha256_equal": true
+}
+```
+
+Hai phép kiểm thêm, không nằm trong gate:
+- Thử từng thay đổi một trong bộ nhớ, trên `compare()`: RMSE của B0, B1, M6@1min lệch ±2e-6 (gộp), +2e-6 (cảm biến) hoặc NaN (gộp); verdict đổi; một cờ đổi; thiếu một cảm biến. Tất cả ra FAIL. Lệch 5e-7, và lệch 0,1 ở bốn mô hình chỉ báo cáo, ra PASS. 44/44 như mong đợi.
+- Không cài pyarrow: `run_pwp4_L.py` dừng ngay khi ghi parquet, mã thoát 1 (A2-D1).
