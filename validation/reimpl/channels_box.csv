@@ -1,0 +1,54 @@
+source_sim,table,column,quantity,unit,depth_cm,kind,physics_basis,origin,label_kind,note
+BOX_NHAT_REIMPL,box_1min,source_sim,nguồn mô phỏng,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,provenance,nhãn nguồn (luôn SIMULATED_SENSOR),,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,regime,chế độ vật lý,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,series_id,mã chuỗi,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,split,tập,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,t_rel_s,giây từ đầu chuỗi,s,,META,TIME_SCHEDULE,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,timestamp_utc,đồng hồ mô phỏng (clock_kind ở bảng chuỗi),UTC,,META,TIME_SCHEDULE,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,rain_provenance,provenance của mưa đầu vào,,,META,RAIN_INPUT,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,sampling_s,bước lấy mẫu,s,,META,TIME_SCHEDULE,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_1min,rain_mm,mưa đầu vào trong bước,mm,,INPUT,RAIN_INPUT,experiments/iot/m13/m13_3_box_reimpl.py m1_rain (R·Δt/60),,mưa hằng số theo kịch bản
+BOX_NHAT_REIMPL,box_1min,vwc_m3m3_true,độ ẩm thể tích θ,m3/m3,,TRUE_STATE,BUCKET_MODEL,experiments/iot/m13/m13_3_box_reimpl.py m2_theta (M2),,
+BOX_NHAT_REIMPL,box_1min,vwcdelayed_m3m3_true,độ ẩm trễ θ_d (τ = 8 phút),m3/m3,,TRUE_STATE,DELAY_FORMULA,experiments/iot/m13/m13_3_box_reimpl.py m3_pressure (M3),,
+BOX_NHAT_REIMPL,box_1min,wetness_01_true,kích hoạt ẩm W,0-1,,TRUE_STATE,DELAY_FORMULA,experiments/iot/m13/m13_3_box_reimpl.py m3_pressure (M3),,
+BOX_NHAT_REIMPL,box_1min,pwp_kpa_true,áp lực nước lỗ rỗng dương u,kPa,,TRUE_STATE,DELAY_FORMULA,experiments/iot/m13/m13_3_box_reimpl.py m3_pressure (M3),,≥ 0; là một hàm của θ (F5)
+BOX_NHAT_REIMPL,box_1min,accmag_g_meas,|a| trung bình,g,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_features + run_scenario,,đặc trưng cửa sổ 10 s của B_IMU_M4A1 nội suy tuyến tính về phút (C1 gốc)
+BOX_NHAT_REIMPL,box_1min,dynrms_g_meas,RMS gia tốc động,g,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_features + run_scenario,,cửa sổ 10 s nội suy về phút (C1 gốc)
+BOX_NHAT_REIMPL,box_1min,dynvar_m2s4_meas,phương sai |a_dyn|,m2/s4,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_features + run_scenario,,cửa sổ 10 s nội suy về phút
+BOX_NHAT_REIMPL,box_1min,gyrorms_degs_meas,RMS vận tốc góc,deg/s,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_features + run_scenario,,cửa sổ 10 s nội suy về phút
+BOX_NHAT_REIMPL,box_1min,tiltref_deg_true,góc nghiêng tham chiếu trung bình,deg,,TRUE_STATE,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_features + run_scenario,,cửa sổ 10 s nội suy về phút
+BOX_NHAT_REIMPL,box_1min,m4_state,trạng thái tham chiếu M4-A1,,,LABEL,TIME_SCHEDULE,"experiments/iot/m13/m13_3_box_reimpl.py m4_raw (lịch 10/180/230 phút), cửa sổ gần nhất",MODEL_TRUTH,"đặt sẵn theo thời gian, không do mưa hay PWP"
+BOX_NHAT_REIMPL,box_1min,c2drive_01_true,PWP chuẩn hóa D (C2),0-1,,TRUE_STATE,DEFORMATION_LAW,experiments/iot/m13/m13_3_box_reimpl.py c2_coupling,,giả thuyết liên kết PWP → chuyển động
+BOX_NHAT_REIMPL,box_1min,c2activation_01_true,kích hoạt chuyển động A (C2),0-1,,TRUE_STATE,DEFORMATION_LAW,experiments/iot/m13/m13_3_box_reimpl.py c2_coupling,,"giả thuyết, trễ τ_m = 2 phút"
+BOX_NHAT_REIMPL,box_1min,c2rms_g_true,RMS chuyển động theo C2,g,,TRUE_STATE,DEFORMATION_LAW,experiments/iot/m13/m13_3_box_reimpl.py c2_coupling,,"ánh xạ minh họa từ A, không nhiễu"
+BOX_NHAT_REIMPL,box_1min,c2gyro_degs_true,RMS gyro theo C2,deg/s,,TRUE_STATE,DEFORMATION_LAW,experiments/iot/m13/m13_3_box_reimpl.py c2_coupling,,ánh xạ minh họa từ A
+BOX_NHAT_REIMPL,box_1min,c2tilt_deg_true,góc nghiêng theo C2,deg,,TRUE_STATE,DEFORMATION_LAW,experiments/iot/m13/m13_3_box_reimpl.py c2_coupling,,ánh xạ minh họa từ A
+BOX_NHAT_REIMPL,box_1min,c2_state,trạng thái đáp ứng C2,,,LABEL,RULE_ON_CHANNELS,experiments/iot/m13/m13_3_box_reimpl.py c2_coupling,RULE_ON_CHANNELS,"ngưỡng 0 / 0,25 / 0,75 trên A"
+BOX_NHAT_REIMPL,box_1min,m5a_state,trạng thái M5-A (tức thời),,,LABEL,RULE_ON_CHANNELS,experiments/iot/m13/m13_3_box_reimpl.py m5a,RULE_ON_CHANNELS,"quy tắc trên A, W, u, R"
+BOX_NHAT_REIMPL,box_1min,m5b_state,trạng thái M5-B (= event_label của tác giả),,,LABEL,RULE_ON_CHANNELS,experiments/iot/m13/m13_3_box_reimpl.py m5b,RULE_ON_CHANNELS,"máy trạng thái, hysteresis, dwell 2 phút trên A, W, u, R (F4)"
+BOX_NHAT_REIMPL,box_imu_10hz,source_sim,nguồn mô phỏng,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,provenance,nhãn nguồn (luôn SIMULATED_SENSOR),,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,regime,chế độ vật lý,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,series_id,mã chuỗi,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,split,tập,,,META,,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,t_rel_s,giây từ đầu chuỗi,s,,META,TIME_SCHEDULE,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,timestamp_utc,đồng hồ mô phỏng (clock_kind ở bảng chuỗi),UTC,,META,TIME_SCHEDULE,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,rain_provenance,provenance của mưa đầu vào,,,META,RAIN_INPUT,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,sampling_s,bước lấy mẫu,s,,META,TIME_SCHEDULE,experiments/iot/m13/build_m13_3_sim_dataset.py,,
+BOX_NHAT_REIMPL,box_imu_10hz,rain_mm,mưa đầu vào trong bước,mm,,INPUT,RAIN_INPUT,experiments/iot/m13/m13_3_box_reimpl.py (M4-A1 không có đầu vào mưa),,luôn 0: M4-A1 không có mưa; 0 theo quy ước để cột bắt buộc không null
+BOX_NHAT_REIMPL,box_imu_10hz,sample_idx,chỉ số mẫu 10 Hz,,,META,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,"t_rel_s = sample_idx // 10 (int64 không giữ được 0,1 s)"
+BOX_NHAT_REIMPL,box_imu_10hz,tiltref_deg_true,góc nghiêng tham chiếu φ,deg,,TRUE_STATE,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,
+BOX_NHAT_REIMPL,box_imu_10hz,m4_state,trạng thái tham chiếu M4-A1,,,LABEL,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,MODEL_TRUTH,lịch đặt sẵn 10/180/230 phút
+BOX_NHAT_REIMPL,box_imu_10hz,ax_ms2_meas,gia tốc x,m/s2,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,trọng lực + động + nhiễu Gauss
+BOX_NHAT_REIMPL,box_imu_10hz,ay_ms2_meas,gia tốc y,m/s2,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,trọng lực + động + nhiễu Gauss
+BOX_NHAT_REIMPL,box_imu_10hz,az_ms2_meas,gia tốc z,m/s2,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,trọng lực + động + nhiễu Gauss
+BOX_NHAT_REIMPL,box_imu_10hz,gx_degs_meas,vận tốc góc x,deg/s,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,dφ/dt + dao động + nhiễu Gauss
+BOX_NHAT_REIMPL,box_imu_10hz,gy_degs_meas,vận tốc góc y,deg/s,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,dφ/dt + dao động + nhiễu Gauss
+BOX_NHAT_REIMPL,box_imu_10hz,gz_degs_meas,vận tốc góc z,deg/s,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,dφ/dt + dao động + nhiễu Gauss
+BOX_NHAT_REIMPL,box_imu_10hz,ax_count_meas,số đếm RAW ax,count,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,±2 g → 16 384 LSB/g; ±250 °/s → 131 LSB/(°/s)
+BOX_NHAT_REIMPL,box_imu_10hz,ay_count_meas,số đếm RAW ay,count,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,±2 g → 16 384 LSB/g; ±250 °/s → 131 LSB/(°/s)
+BOX_NHAT_REIMPL,box_imu_10hz,az_count_meas,số đếm RAW az,count,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,±2 g → 16 384 LSB/g; ±250 °/s → 131 LSB/(°/s)
+BOX_NHAT_REIMPL,box_imu_10hz,gx_count_meas,số đếm RAW gx,count,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,±2 g → 16 384 LSB/g; ±250 °/s → 131 LSB/(°/s)
+BOX_NHAT_REIMPL,box_imu_10hz,gy_count_meas,số đếm RAW gy,count,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,±2 g → 16 384 LSB/g; ±250 °/s → 131 LSB/(°/s)
+BOX_NHAT_REIMPL,box_imu_10hz,gz_count_meas,số đếm RAW gz,count,,MEASURED_SIM,TIME_SCHEDULE,experiments/iot/m13/m13_3_box_reimpl.py m4_raw,,±2 g → 16 384 LSB/g; ±250 °/s → 131 LSB/(°/s)

@@ -1,0 +1,132 @@
+{
+ "T1": {
+  "events": [
+   {
+    "event_min": 282.4,
+    "detected": false,
+    "lead_min": null,
+    "max_state_in_window": "WATER_ACCUMULATION"
+   },
+   {
+    "event_min": 306.1,
+    "detected": false,
+    "lead_min": null,
+    "max_state_in_window": "WATER_ACCUMULATION"
+   }
+  ],
+  "first_entry_min": {
+   "1#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   },
+   "2#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   },
+   "3#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   },
+   "4#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   },
+   "5#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   }
+  },
+  "max_u_kpa": [
+   0.42,
+   1.11,
+   0.43,
+   -0.31,
+   -0.18
+  ],
+  "false_alarm_minutes": 0,
+  "slope_max_state": "WATER_ACCUMULATION"
+ },
+ "T2": {
+  "events": [
+   {
+    "event_min": 18.5,
+    "detected": false,
+    "lead_min": null,
+    "max_state_in_window": "WATER_ACCUMULATION"
+   },
+   {
+    "event_min": 32.6,
+    "detected": false,
+    "lead_min": null,
+    "max_state_in_window": "WATER_ACCUMULATION"
+   },
+   {
+    "event_min": 38.9,
+    "detected": false,
+    "lead_min": null,
+    "max_state_in_window": "WATER_ACCUMULATION"
+   },
+   {
+    "event_min": 64.0,
+    "detected": true,
+    "lead_min": 6.0,
+    "max_state_in_window": "DEFORMATION"
+   },
+   {
+    "event_min": 74.7,
+    "detected": true,
+    "lead_min": 16.7,
+    "max_state_in_window": "DEFORMATION"
+   },
+   {
+    "event_min": 86.3,
+    "detected": true,
+    "lead_min": 28.3,
+    "max_state_in_window": "DEFORMATION"
+   }
+  ],
+  "first_entry_min": {
+   "1#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   },
+   "2#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": 58,
+    "SLIDING": null
+   },
+   "3#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": 85,
+    "SLIDING": null
+   },
+   "4#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   },
+   "5#": {
+    "WATER_ACCUMULATION": 2,
+    "DEFORMATION": null,
+    "SLIDING": null
+   }
+  },
+  "max_u_kpa": [
+   1.17,
+   1.8,
+   1.4,
+   0.17,
+   0.59
+  ],
+  "false_alarm_minutes": 3,
+  "slope_max_state": "DEFORMATION"
+ },
+ "verdict": "PARTIAL",
+ "detected_of_events": "3/8"
+}
