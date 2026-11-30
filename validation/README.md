@@ -87,3 +87,49 @@ Những gì bước m13_3 của landslide_ai đã thấy khi cài đặt lại M
 ## Ghi công
 
 Ghi công: các module M1–M5 là của Hoàng Khắc Anh Nhật; phần `validation/` do Quynh viết.
+
+## Huấn luyện trước trên mô phỏng hộp đất (pwp4_L)
+
+Mục đích: GRU nhỏ học trên M1–M3, giữ nguyên hằng số (160 trong 200 kịch bản mưa thêm; 6 kịch bản gốc chỉ dùng để kiểm code), fine-tune trên một sườn, rồi chuyển giao mù sang sườn kia.
+
+Yêu cầu của phần này là `PLAN_A2.md`. Thư mục `guangdong/pwp4_L_box_pretrain/` có plan, script, report, deviation, gate, bảng theo cảm biến và môi trường, chép nguyên từ landslide_ai (`SHA256SUMS`), và `rerun.py` để chạy lại. Dữ liệu Quảng Đông là `THIRD_PARTY_SENSOR`; mô phỏng hộp đất là `SIMULATED_SENSOR`.
+
+```
+pip install -r validation/requirements.txt pyarrow
+python validation/guangdong/pwp4_L_box_pretrain/rerun.py <thư mục dữ liệu>
+```
+
+`run_pwp4_L.py` ghi parquet nên cần thêm `pyarrow` (`DEVIATIONS.md`, A2-D1).
+
+### Kết quả
+
+RMSE gộp của ΔPWP (kPa), chép từ `pwp4_L_gate_result.json`, làm tròn 3 chữ số:
+
+| Chiều | L-Z | L-F | NoSim-L | B0 | B1 | M6@1min | B2 |
+|---|---|---|---|---|---|---|---|
+| A: khớp granite, đoán sandstone | 1,144 | 0,721 | 0,536 | 0,632 | 0,543 | 0,541 | 0,598 |
+| B: khớp sandstone, đoán granite | 4,398 | 4,150 | 0,546 | 0,354 | 0,565 | 0,636 | 0,918 |
+
+- L-Z: chỉ học trên mô phỏng. L-F: L-Z rồi fine-tune trên sườn huấn luyện. NoSim-L: cùng mạng, không dùng mô phỏng.
+- B0 giữ nguyên, B1 tuyến tính theo VWC, M6@1min là M6 ở bước 1 phút, B2 (GBR) chỉ báo cáo.
+
+Verdict trong file gate: `"conclusion": "L_FAIL"`. Huấn luyện trước trên mô phỏng hộp đất không giúp dự đoán ΔPWP của máng thật tốt hơn mô hình vật lý 3 tham số (M6) hay các đối thủ đơn giản.
+
+### Giới hạn của pwp4_L
+
+Chép nguyên mục 8 của `pwp4_L_plan.md`:
+
+- Hai thí nghiệm máng trong phòng thí nghiệm; không phải kiểm chứng ngoài thực địa.
+- T1 và T2 đã được nhìn ở M6 và M5-E. Không còn phép kiểm định mù nào.
+- Hộp đất và máng khác nhau về cường độ mưa, thời gian mưa và biên độ PWP (m13_3: hộp đất là một miền riêng).
+- PWP của mô phỏng là hàm của θ trễ. Nếu L-F thắng, phần thắng có thể chỉ là tham số trễ học từ mô phỏng, tức điều M6 đã có.
+
+Fine-tune của L-F chạy đúng 20 epoch theo plan; ở chiều B tập sandstone nhỏ nên chỉ có khoảng 40 bước cập nhật, vì vậy kết quả này không cho biết fine-tune lâu hơn sẽ ra sao. NoSim-L, học đủ trên sandstone, vẫn thua B0 ở chiều B.
+
+### Ghi chú cho tác giả về pwp4_L
+
+Mạng học trên mô phỏng dự đoán biên độ ΔPWP cao gấp 2,7 lần (sandstone) đến 9,7 lần (granite) so với số đo, cùng chiều với việc hồi quy tuyến tính ở Stage 4 dự đoán quá cao trên granite. Trên chính mô phỏng, mạng học lại gần đúng công thức M3 (RMSE 0,14 kPa); đó là kiểm code, không phải kiểm chứng.
+
+### Ghi công của pwp4_L
+
+Phương trình, hằng số và kịch bản gốc của hộp đất là của Hoàng Khắc Anh Nhật; 200 kịch bản mưa thêm và phần pwp4_L do Quynh viết.
