@@ -38,3 +38,11 @@ Lúc commit này `upstream/main` ở `a11fa63`, đúng base ghi trong plan.
 ## D7. Commit của plan
 
 - A1 ghi "commit ngay sau `PLAN.md`". Hai file nằm chung một commit đầu tiên, trước khi chép code.
+
+# A2
+
+SHA256 của file yêu cầu, chép nguyên từng byte từ `main` của landslide_ai (`c834ba6`, PR #74):
+
+- `PLAN_A2.md`: `c9ccde99db10fd69b0a61f69f9ef148e2350259e38116e96fc0b150682fe4bf9`
+
+Lúc commit này `upstream/main` ở `d6a6775`, và `git diff d6a6775 upstream/main --stat -- validation/` rỗng.
